@@ -1,9 +1,74 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Habitly</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Habitly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Habitly - Greeshma Renapure</h1>
+  <header class="header">
+    <div class="container header-content">
+      <h1>🌱 Habitly</h1>
+      <p>Sunday, 6 December</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="summary" aria-label="Habit summary">
+      <article class="stat-card">
+        <h2>Done today</h2>
+        <p>3/5</p>
+      </article>
+      <article class="stat-card">
+        <h2>Best streak</h2>
+        <p>12 days</p>
+      </article>
+      <article class="stat-card">
+        <h2>This week</h2>
+        <p>78%</p>
+      </article>
+    </section>
+
+    <section class="habits" aria-label="Habit cards">
+      <article class="habit-card">
+        <span class="emoji">💧</span>
+        <h2>Drink Water</h2>
+        <p>7 days</p>
+        <button type="button">Complete</button>
+      </article>
+      <article class="habit-card">
+        <span class="emoji">📚</span>
+        <h2>Read a Book</h2>
+        <p>12 days</p>
+        <button type="button">Complete</button>
+      </article>
+      <article class="habit-card">
+        <span class="emoji">🏃</span>
+        <h2>Exercise</h2>
+        <p>5 days</p>
+        <button type="button">Complete</button>
+      </article>
+      <article class="habit-card">
+        <span class="emoji">🧘</span>
+        <h2>Meditate</h2>
+        <p>4 days</p>
+        <button type="button">Complete</button>
+      </article>
+      <article class="habit-card">
+        <span class="emoji">✍️</span>
+        <h2>Write</h2>
+        <p>9 days</p>
+        <button type="button">Complete</button>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Built with the CodGen Frontend Internship | codgen.in</p>
+  </footer>
 </body>
 </html>

@@ -1,0 +1,150 @@
+:root {
+  --navy: #0B1F3A;
+  --teal: #14B8A6;
+  --background: #F8FAFC;
+  --white: #FFFFFF;
+  --shadow: 0 4px 12px rgba(11, 31, 58, 0.08);
+  --radius: 12px;
+  --space: 8px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--background);
+  color: var(--navy);
+  font-family: 'Inter', Arial, sans-serif;
+}
+
+.container {
+  width: min(100% - 32px, 1120px);
+  margin: 0 auto;
+}
+
+.header {
+  background: var(--navy);
+  color: var(--white);
+  padding: calc(var(--space) * 3) 0;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+}
+
+.header h1 {
+  font-size: 28px;
+}
+
+.header p {
+  font-size: 14px;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(var(--space) * 2);
+  margin: calc(var(--space) * 4) 0;
+}
+
+.stat-card,
+.habit-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: calc(var(--space) * 3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover,
+.habit-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(11, 31, 58, 0.12);
+}
+
+.stat-card h2 {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: calc(var(--space) * 2);
+}
+
+.stat-card p {
+  color: var(--teal);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.habits {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(var(--space) * 2);
+  margin-bottom: calc(var(--space) * 4);
+}
+
+.habit-card .emoji {
+  display: block;
+  font-size: 30px;
+  margin-bottom: calc(var(--space) * 2);
+}
+
+.habit-card h2 {
+  font-size: 18px;
+  margin-bottom: var(--space);
+}
+
+.habit-card p {
+  color: #526174;
+  font-size: 14px;
+  margin-bottom: calc(var(--space) * 2);
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  background: var(--teal);
+  color: var(--navy);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  padding: var(--space) calc(var(--space) * 2);
+  transition: background 0.2s ease;
+}
+
+button:hover {
+  background: #0F9F91;
+}
+
+.footer {
+  background: var(--navy);
+  color: var(--white);
+  padding: calc(var(--space) * 3) 16px;
+  text-align: center;
+  font-size: 14px;
+}
+
+@media (max-width: 767px) {
+  .summary,
+  .habits {
+    grid-template-columns: 1fr;
+  }
+
+  .header h1 {
+    font-size: 24px;
+  }
+
+  .header p {
+    font-size: 12px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .habits {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
