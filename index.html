@@ -1,17 +1,22 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Habitly - a simple daily habit tracker.">
-  <title>Habitly</title>
+  <title>Habitly | Build Better Habits</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
+
 <body>
+
   <header class="header">
     <div class="container header-content">
       <h1>🌱 Habitly</h1>
@@ -20,6 +25,8 @@
   </header>
 
   <main class="container">
+
+    <!-- Daily Quote -->
     <section class="quote-card" aria-labelledby="quote-heading">
       <div class="quote-icon" aria-hidden="true">❝</div>
       <div>
@@ -29,25 +36,70 @@
       </div>
     </section>
 
+    <!-- Summary Statistics -->
     <section class="summary" aria-label="Habit summary">
+
       <article class="stat-card">
         <h2>Done today</h2>
         <p id="done-today">0/0</p>
       </article>
+
+      <article class="stat-card">
+        <h2>Best streak</h2>
+        <p id="best-streak">0 days</p>
+      </article>
+
+      <article class="stat-card">
+        <h2>This week</h2>
+        <p id="this-week">0%</p>
+      </article>
+
     </section>
 
+    <!-- Weekly Progress Chart -->
+    <section class="insights-section" aria-labelledby="weekly-heading">
+
+      <div class="section-heading">
+        <h2 id="weekly-heading">Weekly progress</h2>
+        <p>Your habit completion over the last 7 days</p>
+      </div>
+
+      <div
+        id="weekly-chart"
+        class="weekly-chart"
+        role="group"
+        aria-label="Weekly habit completion chart">
+      </div>
+
+    </section>
+
+    <!-- Add New Habit -->
     <section class="add-section" aria-labelledby="add-heading">
+
       <h2 id="add-heading">Add a new habit</h2>
+
       <form id="habit-form">
+
         <label class="sr-only" for="habit-name">Habit name</label>
+
         <div class="add-row">
-          <input id="habit-name" type="text" maxlength="50" placeholder="What would you like to do?" autocomplete="off">
-          <button type="submit" class="add-button">Add habit</button>
+          <input
+            id="habit-name"
+            type="text"
+            maxlength="50"
+            placeholder="What would you like to do?"
+            autocomplete="off">
+
+          <button type="submit" class="add-button">
+            Add habit
+          </button>
         </div>
 
         <div class="emoji-picker">
           <span class="emoji-label">Choose an emoji:</span>
+
           <div id="emoji-options" class="emoji-options" aria-label="Choose a habit emoji">
+
             <button type="button" class="emoji-option selected" data-emoji="🌱" aria-label="Seedling" aria-pressed="true">🌱</button>
             <button type="button" class="emoji-option" data-emoji="💧" aria-label="Water" aria-pressed="false">💧</button>
             <button type="button" class="emoji-option" data-emoji="📚" aria-label="Books" aria-pressed="false">📚</button>
@@ -56,22 +108,60 @@
             <button type="button" class="emoji-option" data-emoji="✍️" aria-label="Writing" aria-pressed="false">✍️</button>
             <button type="button" class="emoji-option" data-emoji="🎨" aria-label="Art" aria-pressed="false">🎨</button>
             <button type="button" class="emoji-option" data-emoji="🎧" aria-label="Music" aria-pressed="false">🎧</button>
+
           </div>
         </div>
+
         <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+
       </form>
+
     </section>
 
+    <!-- Habit Cards and Filters -->
     <section class="habits-section" aria-labelledby="habits-heading">
+
       <div class="section-heading">
         <h2 id="habits-heading">Your habits</h2>
+
+        <div class="filter-buttons" aria-label="Filter habits">
+
+          <button
+            type="button"
+            class="filter-button active"
+            data-filter="all"
+            aria-pressed="true">
+            All
+          </button>
+
+          <button
+            type="button"
+            class="filter-button"
+            data-filter="done"
+            aria-pressed="false">
+            Done today
+          </button>
+
+          <button
+            type="button"
+            class="filter-button"
+            data-filter="pending"
+            aria-pressed="false">
+            Pending
+          </button>
+
+        </div>
       </div>
+
       <div id="habits-list" class="habits" aria-live="polite"></div>
+
     </section>
+
   </main>
 
   <footer class="footer">
     <p>Built with the CodGen Frontend Internship | codgen.in</p>
   </footer>
+
 </body>
 </html>
