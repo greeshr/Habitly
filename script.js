@@ -1,3 +1,4 @@
+
 // ==========================================
 // HABITLY - WEEK 3
 // Streaks, Weekly Chart and Filters
@@ -5,7 +6,6 @@
 
 const STORAGE_KEY = "habitly-habits";
 
-// Default habits
 const defaultHabits = [
   { id: "habit-water", name: "Drink Water", emoji: "💧", completedDates: [] },
   { id: "habit-reading", name: "Read a Book", emoji: "📚", completedDates: [] },
@@ -14,20 +14,10 @@ const defaultHabits = [
   { id: "habit-writing", name: "Write", emoji: "✍️", completedDates: [] }
 ];
 
-// Fallback quotes
 const fallbackQuotes = [
-  {
-    quote: "Small steps every day lead to big changes.",
-    author: "Unknown"
-  },
-  {
-    quote: "It always seems impossible until it's done.",
-    author: "Nelson Mandela"
-  },
-  {
-    quote: "Great things are done by a series of small things brought together.",
-    author: "Vincent van Gogh"
-  }
+  { quote: "Small steps every day lead to big changes.", author: "Unknown" },
+  { quote: "It always seems impossible until it's done.", author: "Nelson Mandela" },
+  { quote: "Great things are done by a series of small things brought together.", author: "Vincent van Gogh" }
 ];
 
 // DOM Elements
@@ -59,10 +49,6 @@ let habits = loadHabits();
 // 1. DATE FUNCTIONS
 // ==========================================
 
-// Returns a local date as YYYY-MM-DD.
-// daysAgo = 0 means today.
-// daysAgo = 1 means yesterday.
-
 function getDateString(daysAgo = 0) {
   const date = new Date();
 
@@ -91,7 +77,7 @@ function calculateStreak(completedDates) {
 
   const completedSet = new Set(completedDates);
 
-  // If today is completed, start from today.
+  // Start from today if completed.
   // Otherwise, start from yesterday.
 
   let daysAgo = completedSet.has(getTodayDate()) ? 0 : 1;
@@ -206,16 +192,13 @@ function createHabitCard(habit) {
   const card = document.createElement("article");
   card.className = "habit-card";
 
-  // Emoji
   const emoji = document.createElement("span");
   emoji.className = "emoji";
   emoji.textContent = habit.emoji;
 
-  // Habit Name
   const title = document.createElement("h3");
   title.textContent = habit.name;
 
-  // Completion Status
   const isCompleted = habit.completedDates.includes(getTodayDate());
 
   const status = document.createElement("p");
@@ -223,14 +206,13 @@ function createHabitCard(habit) {
     ? "Completed today"
     : "Not completed yet";
 
-  // Streak
   const streak = calculateStreak(habit.completedDates);
 
   const streakText = document.createElement("p");
   streakText.className = "habit-streak";
-  streakText.textContent = `🔥 ${streak} day${streak === 1 ? "" : "s"} streak`;
+  streakText.textContent =
+    `🔥 ${streak} day${streak === 1 ? "" : "s"} streak`;
 
-  // Action Buttons
   const actions = document.createElement("div");
   actions.className = "habit-actions";
 
@@ -265,13 +247,7 @@ function createHabitCard(habit) {
 
   actions.append(completeButton, deleteButton);
 
-  card.append(
-    emoji,
-    title,
-    status,
-    streakText,
-    actions
-  );
+  card.append(emoji, title, status, streakText, actions);
 
   return card;
 }
@@ -376,7 +352,7 @@ function updateSummary() {
   doneTodayElement.textContent =
     `${completedToday}/${habits.length}`;
 
-  // Best Streak: highest current streak across habits
+  // Best Streak
   const bestStreak = habits.reduce((highest, habit) => {
     return Math.max(
       highest,
@@ -387,7 +363,7 @@ function updateSummary() {
   bestStreakElement.textContent =
     `${bestStreak} day${bestStreak === 1 ? "" : "s"}`;
 
-  // This Week: total completed habit-days / possible habit-days
+  // This Week
   if (habits.length === 0) {
     thisWeekElement.textContent = "0%";
     return;
@@ -422,7 +398,7 @@ function renderWeeklyChart() {
 
   const today = getTodayDate();
 
-  // Display the last seven days, oldest first.
+  // Last 7 days, oldest to newest.
   for (let daysAgo = 6; daysAgo >= 0; daysAgo--) {
 
     const date = getDateString(daysAgo);
@@ -431,7 +407,6 @@ function renderWeeklyChart() {
       habit.completedDates.includes(date)
     ).length;
 
-    // Prevent division by zero.
     const percentage = habits.length === 0
       ? 0
       : Math.round((completedCount / habits.length) * 100);
@@ -451,7 +426,7 @@ function renderWeeklyChart() {
       ? "chart-day today"
       : "chart-day";
 
-    // Percentage Label
+    // Percentage
     const percentageLabel = document.createElement("span");
 
     percentageLabel.className = "chart-percentage";
@@ -462,14 +437,14 @@ function renderWeeklyChart() {
 
     barTrack.className = "chart-bar-track";
 
-    // Actual Bar
+    // Bar
     const bar = document.createElement("div");
 
     bar.className = "chart-bar";
     bar.style.height = `${percentage}%`;
 
-    // Accessibility
     bar.setAttribute("role", "img");
+
     bar.setAttribute(
       "aria-label",
       `${percentage}% habits completed on ${dayName}`
@@ -477,11 +452,14 @@ function renderWeeklyChart() {
 
     barTrack.appendChild(bar);
 
-    // Day Label
+    // Weekday Label
     const dayLabel = document.createElement("span");
 
     dayLabel.className = "chart-label";
-    dayLabel.textContent = isToday ? "Today" : dayName;
+
+    // Always show Mon, Tue, Wed etc.
+    // Today is highlighted using the CSS class.
+    dayLabel.textContent = dayName;
 
     dayContainer.append(
       percentageLabel,
@@ -507,7 +485,6 @@ function addHabit(name, emoji) {
     return;
   }
 
-  // Check for duplicate habits
   const duplicate = habits.some((habit) =>
     habit.name.trim().toLowerCase() === cleanName.toLowerCase()
   );
@@ -521,7 +498,6 @@ function addHabit(name, emoji) {
     return;
   }
 
-  // Add new habit
   habits.push({
     id: `habit-${Date.now()}-${Math.random().toString(16).slice(2)}`,
     name: cleanName,
@@ -535,7 +511,7 @@ function addHabit(name, emoji) {
 
   habitForm.reset();
 
-  // Reset selected emoji
+  // Reset emoji selection
   selectedEmoji = "🌱";
 
   emojiOptions.querySelectorAll(".emoji-option").forEach((option) => {
@@ -574,7 +550,7 @@ function toggleComplete(habitId) {
 
   saveHabits();
 
-  // Keeps the selected filter active.
+  // Preserve selected filter
   renderHabits();
 }
 
@@ -598,7 +574,7 @@ function deleteHabit(habitId) {
 
   saveHabits();
 
-  // Keeps the selected filter active.
+  // Preserve selected filter
   renderHabits();
 }
 
@@ -615,7 +591,6 @@ function chooseEmoji(event) {
   selectedEmoji = button.dataset.emoji;
 
   emojiOptions.querySelectorAll(".emoji-option").forEach((option) => {
-
     const isSelected = option === button;
 
     option.classList.toggle("selected", isSelected);
@@ -624,7 +599,6 @@ function chooseEmoji(event) {
       "aria-pressed",
       String(isSelected)
     );
-
   });
 }
 
@@ -656,7 +630,6 @@ async function loadDailyQuote() {
     quoteAuthor.textContent = `— ${data.author}`;
 
   } catch (error) {
-
     console.error("Could not fetch daily quote:", error);
 
     const fallback = fallbackQuotes[
@@ -673,17 +646,14 @@ async function loadDailyQuote() {
 // 16. EVENT LISTENERS
 // ==========================================
 
-// Add Habit Form
 habitForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
   addHabit(habitNameInput.value, selectedEmoji);
 });
 
-// Emoji Selection
 emojiOptions.addEventListener("click", chooseEmoji);
 
-// Filter Selection
 filterButtons.forEach((button) => {
   button.addEventListener("click", chooseFilter);
 });
