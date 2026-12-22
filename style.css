@@ -1,15 +1,20 @@
-
+/* Theme colours */
 :root {
-  --navy: #0B1F3A;
-  --teal: #14B8A6;
-  --teal-dark: #0F9F91;
-  --background: #F8FAFC;
-  --white: #FFFFFF;
-  --muted: #64748B;
-  --border: #E2E8F0;
-  --shadow: 0 4px 12px rgba(11, 31, 58, 0.08);
-  --radius: 12px;
-  --space: 8px;
+  --teal: #14B8A6; --teal-dark: #0F9F91; --on-accent: #0B1F3A; --on-dark: #F1F5F9; --ring: rgba(20, 184, 166, 0.25);
+  --header: #0B1F3A; --background: #F8FAFC; --card: #FFFFFF; --text: #0B1F3A; --muted: #5B6B82; --border: #E2E8F0;
+  --accent-text: #0F766E; --track: #EAF0F5; --bar: #7DD3C8; --soft: #F1F5F9; --done-bg: #CCFBF1; --done-text: #047857;
+  --danger-bg: #FEE2E2; --danger-hover: #FECACA; --danger-text: #B91C1C; --error: #B91C1C; --success: #047857;
+  --filter-hover: #CBD5E1; --shadow: 0 4px 12px rgba(11, 31, 58, 0.08); --shadow-hover: 0 8px 20px rgba(11, 31, 58, 0.12);
+  --radius: 12px; --space: 8px;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --header: #14213A; --background: #0B1220; --card: #14213A; --text: #E5E9F0; --muted: #A3B1C6; --border: #2A3A5C;
+  --accent-text: #2DD4BF; --track: #223150; --bar: #3F6F86; --soft: #223150; --done-bg: #134E4A; --done-text: #99F6E4;
+  --danger-bg: #4C1D24; --danger-hover: #66232D; --danger-text: #FECACA; --error: #FCA5A5; --success: #6EE7B7;
+  --filter-hover: #34466B; --shadow: 0 4px 12px rgba(0, 0, 0, 0.35); --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.5);
 }
 
 * {
@@ -20,7 +25,7 @@
 
 body {
   background: var(--background);
-  color: var(--navy);
+  color: var(--text);
   font-family: 'Inter', Arial, sans-serif;
   line-height: 1.6;
 }
@@ -33,8 +38,8 @@ body {
 /* Header */
 
 .header {
-  background: var(--navy);
-  color: var(--white);
+  background: var(--header);
+  color: var(--on-dark);
   padding: calc(var(--space) * 3) 0;
 }
 
@@ -59,7 +64,7 @@ body {
   display: flex;
   align-items: flex-start;
   gap: 16px;
-  background: var(--white);
+  background: var(--card);
   padding: 24px;
   margin-top: 32px;
   border-radius: var(--radius);
@@ -101,17 +106,11 @@ body {
 .habit-card,
 .insights-section,
 .add-section {
-  background: var(--white);
+  background: var(--card);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   padding: 24px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.stat-card:hover,
-.habit-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 20px rgba(11, 31, 58, 0.12);
+  transition: transform 0.2s, box-shadow 0.2s, background-color 0.3s, color 0.3s, border-color 0.3s;
 }
 
 .stat-card h2 {
@@ -121,7 +120,7 @@ body {
 }
 
 .stat-card p {
-  color: var(--teal-dark);
+  color: var(--accent-text);
   font-size: 28px;
   font-weight: 700;
 }
@@ -182,7 +181,7 @@ body {
   width: 100%;
   max-width: 42px;
   height: 125px;
-  background: #EAF0F5;
+  background: var(--track);
   border-radius: 8px;
   display: flex;
   align-items: flex-end;
@@ -191,18 +190,16 @@ body {
 
 .chart-bar {
   width: 100%;
-  background: var(--teal);
+  background: var(--bar);
   border-radius: 8px;
-  min-height: 0;
-  transition: height 0.3s ease;
 }
 
 .chart-day.today .chart-bar {
-  background: var(--navy);
+  background: var(--teal);
 }
 
 .chart-day.today .chart-label {
-  color: var(--teal-dark);
+  color: var(--accent-text);
   font-weight: 700;
 }
 
@@ -212,7 +209,7 @@ body {
 }
 
 .chart-day.today .chart-percentage {
-  color: var(--navy);
+  color: var(--text);
 }
 
 /* Add Habit Section */
@@ -236,25 +233,30 @@ body {
   padding: 12px 14px;
   border: 1px solid var(--border);
   border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
   font: inherit;
+  min-height: 44px;
   outline: none;
 }
 
 .add-row input:focus {
   border-color: var(--teal);
-  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.12);
+  box-shadow: 0 0 0 3px var(--ring);
 }
 
 button {
   border: 0;
   border-radius: 8px;
   background: var(--teal);
-  color: var(--navy);
+  color: var(--on-accent);
   cursor: pointer;
+  min-height: 44px;
+  min-width: 44px;
   font: inherit;
   font-weight: 600;
   padding: 10px 16px;
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.3s, color 0.3s;
 }
 
 button:hover {
@@ -262,7 +264,7 @@ button:hover {
 }
 
 button:focus-visible {
-  outline: 3px solid rgba(20, 184, 166, 0.35);
+  outline: 3px solid var(--accent-text);
   outline-offset: 3px;
 }
 
@@ -292,13 +294,13 @@ button:focus-visible {
 }
 
 .emoji-option {
-  background: #F1F5F9;
+  background: var(--soft);
   padding: 8px;
   font-size: 19px;
 }
 
 .emoji-option.selected {
-  background: #CCFBF1;
+  background: var(--done-bg);
   outline: 2px solid var(--teal);
 }
 
@@ -306,11 +308,11 @@ button:focus-visible {
   min-height: 22px;
   margin-top: 10px;
   font-size: 13px;
-  color: #DC2626;
+  color: var(--error);
 }
 
 .form-message.success {
-  color: #059669;
+  color: var(--success);
 }
 
 /* Habit Filters */
@@ -322,19 +324,19 @@ button:focus-visible {
 }
 
 .filter-button {
-  background: #E2E8F0;
-  color: var(--navy);
+  background: var(--border);
+  color: var(--text);
   padding: 8px 14px;
   font-size: 13px;
 }
 
 .filter-button:hover {
-  background: #CBD5E1;
+  background: var(--filter-hover);
 }
 
 .filter-button.active {
-  background: var(--navy);
-  color: var(--white);
+  background: var(--header);
+  color: var(--on-dark);
 }
 
 /* Habit Cards */
@@ -365,7 +367,7 @@ button:focus-visible {
 }
 
 .habit-streak {
-  color: var(--teal-dark) !important;
+  color: var(--accent-text) !important;
   font-weight: 700;
 }
 
@@ -376,17 +378,17 @@ button:focus-visible {
 }
 
 .complete-button.completed {
-  background: #CCFBF1;
-  color: #047857;
+  background: var(--done-bg);
+  color: var(--done-text);
 }
 
 .delete-button {
-  background: #FEE2E2;
-  color: #B91C1C;
+  background: var(--danger-bg);
+  color: var(--danger-text);
 }
 
 .delete-button:hover {
-  background: #FECACA;
+  background: var(--danger-hover);
 }
 
 .empty-state {
@@ -394,7 +396,7 @@ button:focus-visible {
   text-align: center;
   padding: 36px 20px;
   color: var(--muted);
-  background: var(--white);
+  background: var(--card);
   border-radius: var(--radius);
   border: 1px dashed var(--border);
 }
@@ -416,8 +418,8 @@ button:focus-visible {
 /* Footer */
 
 .footer {
-  background: var(--navy);
-  color: var(--white);
+  background: var(--header);
+  color: var(--on-dark);
   padding: 24px 16px;
   text-align: center;
   font-size: 14px;
@@ -487,7 +489,7 @@ button:focus-visible {
   .filter-button {
     flex: 1;
     padding: 8px 6px;
-    font-size: 11px;
+    font-size: 13px;
   }
 }
 
@@ -497,11 +499,27 @@ button:focus-visible {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-  }
+/* Theme toggle and smooth theme change */
+.header-actions { display: flex; align-items: center; gap: 12px; text-align: right; }
+.theme-toggle { background: transparent; font-size: 20px; padding: 0; flex-shrink: 0; }
+.theme-toggle:hover { background: rgba(255, 255, 255, 0.12); }
+body, .header, .footer, .quote-card, .empty-state, .chart-bar-track, .add-row input {
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
 }
 
+/* Animations */
+@media (prefers-reduced-motion: no-preference) {
+  .stat-card:hover, .habit-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+  .habit-card.fade-in { animation: fade-in 0.4s ease; }
+  .complete-button.pop { animation: pop 0.35s ease; }
+  .bump { animation: bump 0.4s ease; }
+  .chart-bar { transition: height 0.6s ease, background-color 0.3s; }
+}
+@keyframes fade-in { from { opacity: 0; translate: 0 8px; } }
+@keyframes pop { 50% { scale: 1.12; } }
+@keyframes bump { 50% { scale: 1.2; } }
+.habit-streak, #best-streak { width: fit-content; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
