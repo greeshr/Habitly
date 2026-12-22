@@ -6,6 +6,13 @@
   <meta name="description" content="Habitly - a simple daily habit tracker.">
   <title>Habitly | Build Better Habits</title>
 
+  <script>
+    let theme;
+    try { theme = localStorage.getItem('habitly-theme'); } catch (e) {}
+    if (!theme) theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = theme;
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -19,13 +26,15 @@
   <header class="header">
     <div class="container header-content">
       <h1>🌱 Habitly</h1>
-      <p id="current-date"></p>
+      <div class="header-actions">
+        <p id="current-date"></p>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode">🌙</button>
+      </div>
     </div>
   </header>
 
   <main class="container">
 
-    <!-- Daily Quote -->
     <section class="quote-card" aria-labelledby="quote-heading">
       <div class="quote-icon" aria-hidden="true">❝</div>
       <div>
@@ -35,7 +44,6 @@
       </div>
     </section>
 
-    <!-- Summary Statistics -->
     <section class="summary" aria-label="Habit summary">
 
       <article class="stat-card">
@@ -55,7 +63,6 @@
 
     </section>
 
-    <!-- Weekly Progress Chart -->
     <section class="insights-section" aria-labelledby="weekly-heading">
 
       <div class="section-heading">
@@ -72,7 +79,6 @@
 
     </section>
 
-    <!-- Add New Habit -->
     <section class="add-section" aria-labelledby="add-heading">
 
       <h2 id="add-heading">Add a new habit</h2>
@@ -117,7 +123,6 @@
 
     </section>
 
-    <!-- Habit Cards and Filters -->
     <section class="habits-section" aria-labelledby="habits-heading">
 
       <div class="section-heading">
