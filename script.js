@@ -1,7 +1,5 @@
-
 // ==========================================
-// HABITLY - WEEK 3
-// Streaks, Weekly Chart and Filters
+// HABITLY - daily habit tracker
 // ==========================================
 
 const STORAGE_KEY = "habitly-habits";
@@ -43,10 +41,14 @@ const filterButtons = document.querySelectorAll(".filter-button");
 let selectedEmoji = "🌱";
 let activeFilter = "all";
 let habits = loadHabits();
+const shownCards = new Set();
+const lastStreaks = new Map();
+let chartHeights = [];
+let justCompletedId = null;
 
 
 // ==========================================
-// 1. DATE FUNCTIONS
+// DATE FUNCTIONS
 // ==========================================
 
 function getDateString(daysAgo = 0) {
@@ -67,7 +69,7 @@ function getTodayDate() {
 
 
 // ==========================================
-// 2. STREAK CALCULATION
+// STREAK CALCULATION
 // ==========================================
 
 function calculateStreak(completedDates) {
@@ -94,7 +96,7 @@ function calculateStreak(completedDates) {
 
 
 // ==========================================
-// 3. LOCAL STORAGE
+// LOCAL STORAGE
 // ==========================================
 
 function loadHabits() {
@@ -159,7 +161,7 @@ function saveHabits() {
 
 
 // ==========================================
-// 4. FORM MESSAGES
+// FORM MESSAGES
 // ==========================================
 
 function showFormMessage(message, type = "error") {
@@ -169,7 +171,7 @@ function showFormMessage(message, type = "error") {
 
 
 // ==========================================
-// 5. UPDATE CURRENT DATE
+// UPDATE CURRENT DATE
 // ==========================================
 
 function updateDate() {
@@ -185,12 +187,17 @@ function updateDate() {
 
 
 // ==========================================
-// 6. CREATE HABIT CARD
+// CREATE HABIT CARD
 // ==========================================
 
 function createHabitCard(habit) {
   const card = document.createElement("article");
   card.className = "habit-card";
+  card.dataset.id = habit.id;
+  if (!shownCards.has(habit.id)) {
+    card.classList.add("fade-in");
+    shownCards.add(habit.id);
+  }
 
   const emoji = document.createElement("span");
   emoji.className = "emoji";
@@ -213,6 +220,11 @@ function createHabitCard(habit) {
   streakText.textContent =
     `🔥 ${streak} day${streak === 1 ? "" : "s"} streak`;
 
+  if (lastStreaks.has(habit.id) && lastStreaks.get(habit.id) !== streak) {
+    streakText.classList.add("bump");
+  }
+  lastStreaks.set(habit.id, streak);
+
   const actions = document.createElement("div");
   actions.className = "habit-actions";
 
@@ -223,6 +235,8 @@ function createHabitCard(habit) {
   completeButton.className = isCompleted
     ? "complete-button completed"
     : "complete-button";
+
+  if (habit.id === justCompletedId) completeButton.classList.add("pop");
 
   completeButton.textContent = isCompleted
     ? "✓ Completed"
@@ -240,6 +254,7 @@ function createHabitCard(habit) {
   deleteButton.type = "button";
   deleteButton.className = "delete-button";
   deleteButton.textContent = "Delete";
+  deleteButton.setAttribute("aria-label", `Delete ${habit.name}`);
 
   deleteButton.addEventListener("click", () => {
     deleteHabit(habit.id);
@@ -254,7 +269,7 @@ function createHabitCard(habit) {
 
 
 // ==========================================
-// 7. HABIT FILTERS
+// HABIT FILTERS
 // ==========================================
 
 function getFilteredHabits() {
@@ -297,7 +312,7 @@ function chooseFilter(event) {
 
 
 // ==========================================
-// 8. RENDER HABITS
+// RENDER HABITS
 // ==========================================
 
 function renderHabits() {
@@ -338,7 +353,7 @@ function renderHabits() {
 
 
 // ==========================================
-// 9. SUMMARY STATISTICS
+// SUMMARY STATISTICS
 // ==========================================
 
 function updateSummary() {
@@ -360,8 +375,14 @@ function updateSummary() {
     );
   }, 0);
 
-  bestStreakElement.textContent =
-    `${bestStreak} day${bestStreak === 1 ? "" : "s"}`;
+  const bestText = `${bestStreak} day${bestStreak === 1 ? "" : "s"}`;
+
+  if (bestStreakElement.textContent !== bestText) {
+    bestStreakElement.textContent = bestText;
+    bestStreakElement.classList.remove("bump");
+    void bestStreakElement.offsetWidth; // restarts the animation
+    bestStreakElement.classList.add("bump");
+  }
 
   // This Week
   if (habits.length === 0) {
@@ -390,7 +411,7 @@ function updateSummary() {
 
 
 // ==========================================
-// 10. WEEKLY PROGRESS CHART
+// WEEKLY PROGRESS CHART
 // ==========================================
 
 function renderWeeklyChart() {
@@ -441,7 +462,12 @@ function renderWeeklyChart() {
     const bar = document.createElement("div");
 
     bar.className = "chart-bar";
-    bar.style.height = `${percentage}%`;
+    const index = 6 - daysAgo;
+    bar.style.height = `${chartHeights[index] || 0}%`;
+    chartHeights[index] = percentage;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      bar.style.height = `${percentage}%`;
+    }));
 
     bar.setAttribute("role", "img");
 
@@ -473,7 +499,7 @@ function renderWeeklyChart() {
 
 
 // ==========================================
-// 11. ADD HABIT
+// ADD HABIT
 // ==========================================
 
 function addHabit(name, emoji) {
@@ -530,7 +556,7 @@ function addHabit(name, emoji) {
 
 
 // ==========================================
-// 12. COMPLETE / UNCOMPLETE HABIT
+// COMPLETE / UNCOMPLETE HABIT
 // ==========================================
 
 function toggleComplete(habitId) {
@@ -550,13 +576,17 @@ function toggleComplete(habitId) {
 
   saveHabits();
 
-  // Preserve selected filter
+  justCompletedId = dateIndex === -1 ? habit.id : null;
   renderHabits();
+  justCompletedId = null;
+
+  // Keep keyboard focus on the button that was pressed
+  habitsList.querySelector(`[data-id="${CSS.escape(habitId)}"] .complete-button`)?.focus();
 }
 
 
 // ==========================================
-// 13. DELETE HABIT
+// DELETE HABIT
 // ==========================================
 
 function deleteHabit(habitId) {
@@ -580,7 +610,7 @@ function deleteHabit(habitId) {
 
 
 // ==========================================
-// 14. EMOJI SELECTION
+// EMOJI SELECTION
 // ==========================================
 
 function chooseEmoji(event) {
@@ -604,7 +634,7 @@ function chooseEmoji(event) {
 
 
 // ==========================================
-// 15. DAILY QUOTE API
+// DAILY QUOTE API
 // ==========================================
 
 async function loadDailyQuote() {
@@ -643,7 +673,49 @@ async function loadDailyQuote() {
 
 
 // ==========================================
-// 16. EVENT LISTENERS
+// THEME
+// ==========================================
+
+const themeToggle = document.getElementById("theme-toggle");
+const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+function applyTheme(theme) {
+  const isDark = theme === "dark";
+
+  document.documentElement.dataset.theme = theme;
+  themeToggle.textContent = isDark ? "☀️" : "🌙";
+  themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
+}
+
+function savedTheme() {
+  try {
+    return localStorage.getItem("habitly-theme");
+  } catch (error) {
+    return null;
+  }
+}
+
+themeToggle.addEventListener("click", () => {
+  const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+
+  applyTheme(theme);
+
+  try {
+    localStorage.setItem("habitly-theme", theme);
+  } catch (error) {
+    console.error("Could not save theme:", error);
+  }
+});
+
+systemDark.addEventListener("change", (event) => {
+  if (!savedTheme()) applyTheme(event.matches ? "dark" : "light");
+});
+
+applyTheme(document.documentElement.dataset.theme);
+
+
+// ==========================================
+// EVENT LISTENERS
 // ==========================================
 
 habitForm.addEventListener("submit", (event) => {
@@ -660,7 +732,7 @@ filterButtons.forEach((button) => {
 
 
 // ==========================================
-// 17. INITIALIZE APPLICATION
+// INITIALIZE APPLICATION
 // ==========================================
 
 updateDate();
@@ -670,7 +742,3 @@ updateFilterButtons();
 renderHabits();
 
 loadDailyQuote();
-
-// ==========================================
-// END OF HABITLY WEEK 3
-// ==========================================
