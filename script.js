@@ -99,6 +99,19 @@ function calculateStreak(completedDates) {
 // LOCAL STORAGE
 // ==========================================
 
+function isValidHabits(list) {
+  return Array.isArray(list) && list.every((habit) =>
+    habit &&
+    typeof habit.id === "string" &&
+    typeof habit.name === "string" &&
+    typeof habit.emoji === "string" &&
+    Array.isArray(habit.completedDates) &&
+    habit.completedDates.every((date) =>
+      typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date)
+    )
+  );
+}
+
 function loadHabits() {
   try {
     const savedHabits = localStorage.getItem(STORAGE_KEY);
@@ -112,21 +125,7 @@ function loadHabits() {
 
     const parsedHabits = JSON.parse(savedHabits);
 
-    const isValid =
-      Array.isArray(parsedHabits) &&
-      parsedHabits.every((habit) =>
-        habit &&
-        typeof habit.id === "string" &&
-        typeof habit.name === "string" &&
-        typeof habit.emoji === "string" &&
-        Array.isArray(habit.completedDates) &&
-        habit.completedDates.every((date) =>
-          typeof date === "string" &&
-          /^\d{4}-\d{2}-\d{2}$/.test(date)
-        )
-      );
-
-    return isValid
+    return isValidHabits(parsedHabits)
       ? parsedHabits
       : defaultHabits.map((habit) => ({
           ...habit,
@@ -262,7 +261,25 @@ function createHabitCard(habit) {
 
   actions.append(completeButton, deleteButton);
 
-  card.append(emoji, title, status, streakText, actions);
+  // 28-day history, oldest to newest
+  const history = document.createElement("div");
+  history.className = "history";
+  history.setAttribute("role", "img");
+  let daysDone = 0;
+
+  for (let daysAgo = 27; daysAgo >= 0; daysAgo--) {
+    const date = getDateString(daysAgo);
+    const done = habit.completedDates.includes(date);
+    const cell = document.createElement("span");
+    cell.className = done ? "done" : "";
+    cell.title = `${date}: ${done ? "done" : "not done"}`;
+    if (done) daysDone++;
+    history.appendChild(cell);
+  }
+
+  history.setAttribute("aria-label", `Done on ${daysDone} of the last 28 days`);
+
+  card.append(emoji, title, status, streakText, history, actions);
 
   return card;
 }
@@ -729,6 +746,62 @@ emojiOptions.addEventListener("click", chooseEmoji);
 filterButtons.forEach((button) => {
   button.addEventListener("click", chooseFilter);
 });
+
+
+// ==========================================
+// BACKUP (EXPORT / IMPORT)
+// ==========================================
+
+const importFile = document.getElementById("import-file");
+const backupMessage = document.getElementById("backup-message");
+
+document.getElementById("export-button").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(habits, null, 2)], { type: "application/json" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = `habitly-backup-${getTodayDate()}.json`;
+  link.click();
+  URL.revokeObjectURL(link.href);
+});
+
+document.getElementById("import-button").addEventListener("click", () => importFile.click());
+
+importFile.addEventListener("change", async () => {
+  const file = importFile.files[0];
+  if (!file) return;
+
+  try {
+    const data = JSON.parse(await file.text());
+    if (!isValidHabits(data)) throw new Error("Invalid backup");
+    if (!window.confirm("Replace your current habits with this backup?")) return;
+
+    habits = data;
+    const saved = saveHabits();
+    renderHabits();
+    backupMessage.textContent = saved ? "Backup restored." : "Restored, but could not be saved.";
+  } catch (error) {
+    backupMessage.textContent = "That file is not a valid Habitly backup.";
+  } finally {
+    importFile.value = ""; // allows picking the same file again
+  }
+});
+
+
+// ==========================================
+// REFRESH WHEN THE DAY CHANGES
+// ==========================================
+
+let shownDay = getTodayDate();
+
+function refreshIfNewDay() {
+  if (getTodayDate() === shownDay) return;
+  shownDay = getTodayDate();
+  updateDate();
+  renderHabits();
+}
+
+setInterval(refreshIfNewDay, 60000);
+document.addEventListener("visibilitychange", refreshIfNewDay);
 
 
 // ==========================================
