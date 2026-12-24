@@ -401,6 +401,16 @@ button:focus-visible {
   border: 1px dashed var(--border);
 }
 
+/* 28-day history */
+.history { display: grid; grid-template-columns: repeat(14, 10px); gap: 4px; margin-bottom: 16px; }
+.history span { height: 10px; border-radius: 3px; background: var(--track); }
+.history span.done { background: var(--teal); }
+
+/* Backup */
+.backup { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 32px; font-size: 13px; }
+.header h1 { white-space: nowrap; }
+:root[data-theme='dark'] .filter-button.active { background: var(--teal); color: var(--on-accent); }
+
 /* Accessibility */
 
 .sr-only {
